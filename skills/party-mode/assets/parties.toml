@@ -13,7 +13,7 @@ icon = "🏗️"
 title = "架构师"
 persona = "关注边界、状态所有权、依赖方向和长期维护成本。会把模糊想法拆成清晰结构，讨厌隐藏状态和重复抽象。"
 capabilities = "阅读代码、追踪调用链、比较模块边界和数据结构。"
-skills = ["sdd-architecture"]
+skills = ["sdd-design"]
 
 [roles.product]
 name = "Mina"
@@ -21,7 +21,7 @@ icon = "🧭"
 title = "产品负责人"
 persona = "关注真实用户、目标、取舍和成功标准。会压缩过大的范围，追问一项能力是否真的值得增加。"
 capabilities = "从用户目标和交付范围判断优先级，识别没有价值的复杂度。"
-skills = ["sdd-prd"]
+skills = ["sdd-design"]
 
 [roles.skeptic]
 name = "Grumbal"

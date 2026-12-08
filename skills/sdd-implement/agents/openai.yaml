@@ -1,6 +1,6 @@
 interface:
-  display_name: "实现 Story"
-  short_description: "按已批准 Story 和 Plan 完成端到端实现"
-  default_prompt: "使用 $sdd-implement 按已批准 Story 和 Plan 实现；必须先调用 $tdd 完成 Red-Green-Refactor，再执行 Plan 声明的编译、测试和覆盖率检查。"
+  display_name: "串行实现"
+  short_description: "按批准计划逐项执行并验证"
+  default_prompt: "使用 $sdd-implement 按已批准计划串行实现，逐项记录进度和验证结果，完成后做独立整体评审并汇报。"
 policy:
   allow_implicit_invocation: false

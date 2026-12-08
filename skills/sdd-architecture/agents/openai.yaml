@@ -1,6 +1,0 @@
-interface:
-  display_name: "架构设计"
-  short_description: "路由系统、Epic 和专项架构设计，形成最小可实现方案"
-  default_prompt: "使用 $sdd-architecture 判断架构设计层级（系统、Epic 或专项），并为已确认范围形成最小可实现方案。"
-policy:
-  allow_implicit_invocation: true

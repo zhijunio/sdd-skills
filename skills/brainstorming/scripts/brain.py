@@ -520,7 +520,7 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
     if (!techs.length && !extra.length){
       L.push("", state.mode === 'autonomous'
         ? '请自行挑选技法、展开探索，再展示结果。'
-        : '请先帮我选择 3–4 种技法。');
+        : '先对齐主题和目标，再按需要推荐一种或少量合适的技法。');
     }
     return L.join('\n');
   }

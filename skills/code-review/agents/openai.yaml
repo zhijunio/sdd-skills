@@ -1,0 +1,6 @@
+interface:
+  display_name: "代码评审"
+  short_description: "并行评审代码改动，定位有证据的问题并说明检查覆盖范围"
+  default_prompt: "使用 $code-review 按变更风险选择一个、两个或三个审查 Agent；高风险变更并行组织行为、风险和测试三个视角，报告问题、需求追踪和覆盖范围。"
+policy:
+  allow_implicit_invocation: true

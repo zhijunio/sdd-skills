@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""检查技能目录、Agent 元数据、生命周期 frontmatter 和 Markdown 链接。
-
-生命周期字段和转换规则由同目录的 workflow.py 统一实现。
-"""
+"""检查技能目录、Agent 元数据和 Markdown 链接。"""
 
 from __future__ import annotations
 
@@ -11,29 +8,11 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from workflow import validate_document, validate_routes
-
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---(?:\n|\Z)", re.S)
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
-LIFECYCLE_TYPES = {"product-prd", "product-discovery", "epic", "story", "plan"}
-LIFECYCLE_STATES = {"draft", "approved", "in-progress", "done", "blocked"}
-
-
-def frontmatter(path: Path) -> dict[str, str]:
-    match = FRONTMATTER_RE.match(path.read_text(encoding="utf-8"))
-    if not match:
-        return {}
-    fields: dict[str, str] = {}
-    for line in match.group(1).splitlines():
-        key, separator, value = line.partition(":")
-        if separator:
-            fields[key.strip()] = value.strip().strip('"')
-    return fields
-
-
 def heading_slug(text: str) -> str:
     text = re.sub(r"[`*_~]", "", text).strip().lower()
     text = re.sub(r"[^\w\u4e00-\u9fff -]", "", text)
@@ -67,37 +46,6 @@ def markdown_targets(path: Path, root: Path, errors: list[str]) -> None:
                 errors.append(f"{path}: missing link anchor #{anchor}")
 
 
-def lifecycle_templates(path: Path, errors: list[str]) -> None:
-    text = path.read_text(encoding="utf-8")
-    for block in re.findall(r"```(?:yaml|markdown)?\s*\n(---\n.*?\n---)\s*```", text, re.S):
-        type_match = re.search(r"^type:\s*([^\s]+)\s*$", block, re.M)
-        if not type_match or type_match.group(1) not in LIFECYCLE_TYPES:
-            continue
-        state_match = re.search(r"^state:\s*([^\s]+)\s*$", block, re.M)
-        if not state_match:
-            errors.append(f"{path}: {type_match.group(1)} template must define state")
-        elif state_match.group(1) not in LIFECYCLE_STATES:
-            errors.append(f"{path}: {type_match.group(1)} template has invalid state {state_match.group(1)!r}")
-        if re.search(r"^(?:status|approval):", block, re.M):
-            errors.append(f"{path}: {type_match.group(1)} template must not define status/approval")
-
-
-def lifecycle_artifact(path: Path, errors: list[str]) -> None:
-    fields = frontmatter(path)
-    if fields.get("type") in LIFECYCLE_TYPES:
-        errors.extend(f"{path}: {error}" for error in validate_document(path))
-
-
-def route_table_entries(path: Path) -> list[str]:
-    text = path.read_text(encoding="utf-8")
-    match = re.search(r"<!-- workflow-routes:start -->\s*(.*?)\s*<!-- workflow-routes:end -->", text, re.S)
-    if not match:
-        return []
-    # Read only the second cell; inline code later in the row is explanatory
-    # text, not another route.
-    return re.findall(r"^\|[^|\n]+\|\s*`([a-z][a-z0-9-]*)`", match.group(1), re.M)
-
-
 def check(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     skill_dirs = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
@@ -108,7 +56,13 @@ def check(root: Path = ROOT) -> list[str]:
         if not skill_file.is_file():
             errors.append(f"{skill_dir}: missing SKILL.md")
             continue
-        fields = frontmatter(skill_file)
+        match = FRONTMATTER_RE.match(skill_file.read_text(encoding="utf-8"))
+        fields = {}
+        if match:
+            for line in match.group(1).splitlines():
+                key, separator, value = line.partition(":")
+                if separator:
+                    fields[key.strip()] = value.strip().strip('"')
         if fields.get("name") != skill_dir.name:
             errors.append(f"{skill_file}: frontmatter name must be {skill_dir.name!r}")
 
@@ -134,20 +88,6 @@ def check(root: Path = ROOT) -> list[str]:
     for markdown in root.rglob("*.md"):
         if ".git" not in markdown.parts:
             markdown_targets(markdown, root, errors)
-            lifecycle_templates(markdown, errors)
-            lifecycle_artifact(markdown, errors)
-    route_manifest = root / "scripts" / "workflow_routes.json"
-    if route_manifest.is_file():
-        manifest, route_errors = validate_routes(route_manifest, skill_names)
-        errors.extend(f"{route_manifest}: {error}" for error in route_errors)
-        clarify_file = root / "skills" / "sdd-route" / "SKILL.md"
-        if clarify_file.is_file() and isinstance(manifest.get("route_table"), list):
-            actual = route_table_entries(clarify_file)
-            expected = manifest["route_table"]
-            if actual != expected:
-                errors.append(
-                    f"{clarify_file}: route table differs from {route_manifest}"
-                )
     return errors
 
 

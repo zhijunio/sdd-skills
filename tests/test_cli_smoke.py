@@ -39,15 +39,9 @@ class CliSmokeTests(unittest.TestCase):
                 "policy:\n  allow_implicit_invocation: true\n",
                 encoding="utf-8",
             )
-            (root / "docs").mkdir()
-            (root / "docs" / "PRD.md").write_text(
-                "---\ntype: product-prd\nstatus: approved\napproval: approved\n---\n",
-                encoding="utf-8",
-            )
             errors = check_repo.check(root)
             self.assertTrue(any("missing link target" in error for error in errors))
             self.assertTrue(any("unknown skill $missing" in error for error in errors))
-            self.assertTrue(any("status/approval are not allowed" in error for error in errors))
 
     def test_repo_check_rejects_link_outside_root(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -62,38 +56,6 @@ class CliSmokeTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertTrue(any("escapes repository root" in error for error in check_repo.check(root)))
-
-    def test_route_table_parser_ignores_inline_skill_mentions(self):
-        path = ROOT / "skills" / "sdd-route" / "SKILL.md"
-        self.assertNotIn("tdd", check_repo.route_table_entries(path))
-
-    def test_repo_check_rejects_route_document_drift(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ("sdd-route", "next"):
-                skill = root / "skills" / name
-                (skill / "agents").mkdir(parents=True)
-                (skill / "SKILL.md").write_text(
-                    "---\nname: " + name + "\n---\n"
-                    + ("\n<!-- workflow-routes:start -->\n| 意图 | 路由 |\n| --- | --- |\n| x | `next` |\n<!-- workflow-routes:end -->\n" if name == "sdd-route" else ""),
-                    encoding="utf-8",
-                )
-                (skill / "agents" / "openai.yaml").write_text(
-                    "interface:\n  display_name: demo\n  short_description: demo\n  default_prompt: demo\n"
-                    "policy:\n  allow_implicit_invocation: true\n",
-                    encoding="utf-8",
-                )
-            (root / "scripts").mkdir()
-            (root / "scripts" / "workflow_routes.json").write_text(
-                json.dumps({
-                    "main": ["sdd-route", "next"], "methods": [], "sidecars": {},
-                    "entrypoints": ["sdd-route"], "route_table": ["sdd-route"],
-                    "forward": {"sdd-route": ["next"], "next": []},
-                }),
-                encoding="utf-8",
-            )
-            errors = check_repo.check(root)
-            self.assertTrue(any("route table differs" in error for error in errors))
 
     def test_research_slug(self):
         result = self.run_script(

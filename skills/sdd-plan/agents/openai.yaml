@@ -1,6 +1,6 @@
 interface:
-  display_name: "Plan"
-  short_description: "为已批准 Story 调查代码库并生成实现计划"
-  default_prompt: "使用 $sdd-plan 为已批准 Story 调查代码库并生成 Plan；不要改变产品行为。"
+  display_name: "开发计划"
+  short_description: "把批准的设计拆成小步、清楚且可验证的开发任务"
+  default_prompt: "使用 $sdd-plan 基于已批准的设计和真实代码现状编写短小、精确、可验证的开发计划；经用户批准后，串行计划交给 $sdd-implement，可并行计划交给 $sdd-subagent-implement。"
 policy:
   allow_implicit_invocation: false

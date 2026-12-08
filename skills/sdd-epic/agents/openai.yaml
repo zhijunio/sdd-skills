@@ -1,6 +1,0 @@
-interface:
-  display_name: "Epic 创建"
-  short_description: "将已批准 PRD 的产品能力细化为 Epic 和 Story 地图"
-  default_prompt: "使用 $sdd-epic 将已批准 PRD 中的一个产品能力整理为 Epic；不要进行需求澄清或架构设计。"
-policy:
-  allow_implicit_invocation: false

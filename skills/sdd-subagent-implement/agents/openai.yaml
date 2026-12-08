@@ -1,0 +1,6 @@
+interface:
+  display_name: "子代理实现"
+  short_description: "按批准计划委派独立任务，并逐项评审和集成验证"
+  default_prompt: "使用 $sdd-subagent-implement 按批准计划委派任务，为每项任务安排独立实现者和评审者，记录进度并完成全局评审与集成验证。"
+policy:
+  allow_implicit_invocation: false
