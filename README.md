@@ -1,5 +1,17 @@
 # sdd-skills
 
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="sdd-skills agent skills for spec-driven delivery, showing the main workflow and design side paths">
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <a href="https://www.python.org/"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue.svg"></a>
+  <a href="tests/"><img alt="Tests: 17 cases" src="https://img.shields.io/badge/tests-17%20cases-blue.svg"></a>
+  <a href="skills/"><img alt="Agent skills: 19" src="https://img.shields.io/badge/agent%20skills-19-blue.svg"></a>
+  <a href="#流程"><img alt="Main SDD workflow: 7 stages" src="https://img.shields.io/badge/main%20workflow-7%20stages-0ea5e9.svg"></a>
+</p>
+
 面向软件交付流程的 Agent skills 集合。
 
 ## 流程
