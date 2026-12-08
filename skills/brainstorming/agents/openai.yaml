@@ -1,0 +1,6 @@
+interface:
+  display_name: "头脑风暴"
+  short_description: "用创意技法主持、共创或自主发想，分轮提问并给出推荐答案"
+  default_prompt: "用 $brainstorming 和我围绕这个主题发想，等我准备好时再收敛。"
+policy:
+  allow_implicit_invocation: true

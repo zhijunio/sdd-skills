@@ -1,0 +1,6 @@
+interface:
+  display_name: "Plan"
+  short_description: "为已批准 Story 调查代码库并生成实现计划"
+  default_prompt: "使用 $sdd-plan 为已批准 Story 调查代码库并生成 Plan；不要改变产品行为。"
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "To Spec"
-  short_description: "Write one behavior specification"
-  default_prompt: "Use $sdd-spec to synthesize the approved PRD into a numbered behavior-only spec under docs/specs/."
-policy:
-  allow_implicit_invocation: false

@@ -1,59 +1,73 @@
-# Evidence-led review, readiness, and confirmation
+# 基于证据的评审、就绪度与确认
 
-Review checks all 10 core sections and their required fields, the functional-requirement table, appendices, and Version history after the appendices as the final section, outside the 10-section core. Verify its version and date match Basic information. It then assesses whether claims and behavior are needed, coherent, testable, and supported for the intended next use. Headings alone do not establish readiness. If the user asks only for assessment, do not edit. If they ask for changes, continue the shared PRD workflow through approval and saving.
+评审应检查 frontmatter、9 个核心章节及其必需字段、能力与 Epic 地图、产品需求表、编号追踪、附录，以及附录之后作为最后一节的版本历史；核实 `type`、`name`、`state`、`version` 与实际内容和版本历史一致，并确认 `audience` 与 `next_stage` 未被无依据地填充。草稿没有版本历史时，核对 `version` 是否是明确的拟议版本；已批准文档必须有匹配的最后一条历史记录。已有 PRD 缺少 frontmatter 时，先按正文评估，并将可确认的元数据缺口列为发现，不要自行补值。随后评估主张和行为对于 Epic 细化和 Story 拆分是否必要、一致、可测试且有依据。章节标题齐全不等于内容已就绪。如果用户只要求评估，不要编辑文件。如果用户要求修改，则继续遵循共同的 PRD 工作流程完成审批和保存。
 
-## Review lenses and counterexamples
+评审可以指出缺失、冲突或无依据的产品决策，但不通过访谈、研究、推荐或现场讨论来替用户解决这些问题；需要新决策时，将其作为阻塞项交回上游流程。
 
-Review in order of consequence: product value and outcome linkage; user/context clarity; scope and non-goals; behavior, state, rules, and access; failure recovery and trust; grounded quality needs and constraints; observable acceptance; terminology and cross-section consistency.
+## 评审视角与反例
 
-Try to falsify important requirements with representative cases: no access, malformed input, duplicate action, lost connection, interruption/resume, partial result, or changed dependency. Choose cases that could change product behavior; do not enumerate remote possibilities without value.
+按影响顺序评审：文档目的与读者是否清晰、产品价值与结果关联、问题/用户/场景是否清晰、范围与非目标、领域概念/不变量/业务规则、Epic 是否代表完整用户能力、Epic 边界和依赖是否清楚、行为/状态/访问权限、失败恢复与信任、质量需求和约束是否有依据、验收是否可观察、OKR/能力/Epic/需求追踪是否完整、术语和章节间是否一致。
 
-## Evidence and findings
+使用典型案例尝试证伪重要需求：无权访问、输入格式错误、重复操作、连接丢失、中断后恢复、部分结果或依赖改变。选择可能改变产品行为的案例；不要无价值地枚举遥远可能性。
 
-For each material finding identify the evidence or ambiguity, why it matters, consequence, and a practical resolution. Distinguish:
+## Epic 划分检查
 
-- **Confirmed defect**: contradiction/omission demonstrated by PRD or source.
-- **Evidence gap**: claim or requirement lacks support.
-- **Decision needed**: user intent materially unresolved.
-- **Suggestion**: improvement not blocking readiness.
+每个 Epic 应满足以下条件：
 
-Do not call a preference a defect. Inspect cited sources and say when they do not support the claim. Include counterevidence if it could change the conclusion. A feature in another product is not proof of user need.
+- 对应一个完整的用户能力或业务结果；
+- 有明确的范围、非目标、依赖和完成条件；
+- 能关联至少一个目标、场景、不变量或产品需求；
+- 不按团队、页面、API、数据库或交付阶段划分；
+- 能在下游继续拆成一个或多个端到端 Story。
 
-When revising an existing PRD, map direct and indirect effects: dependent decisions, capability boundaries, journeys, state, business rules, permissions/data, quality needs, priority, risk, and acceptance. Find obsolete requirements as well as new ones. Protect unrelated edits. Reread before writing; a changed target invalidates review of its prior state.
+如果两个 Epic 共享同一用户结果、规则和完成条件，应考虑合并；如果一个 Epic 包含多个独立用户结果，应拆分。评审只判断划分是否有依据，不替用户决定新的产品边界。
 
-Prioritize by effect on user value, correctness, trust/safety, rework cost, and whether the next step is blocked. Explain the impact rather than using unsupported severity labels.
+## 证据与发现
 
-## Readiness is not sign-off
+对每项重要发现，指出证据或歧义、重要性、后果和可行的解决办法。区分：
 
-- **Draft**: material decisions, evidence, or behavior remain unresolved; not a complete basis for downstream design.
-- **Review Ready**: scope and behavior are coherent enough for stakeholder review, with known gaps visible.
-- **Design Ready**: agreed scope and core behavior are detailed enough for downstream design/estimation. Technical design and implementation details remain outside the PRD.
+- **已确认缺陷**：PRD 或来源中存在可证明的矛盾或遗漏。
+- **证据缺口**：主张或需求缺少支持。
+- **待决事项**：用户意图尚未明确，且会产生实质影响。
+- **建议**：不阻碍就绪度的改进意见。
 
-These describe document readiness only. None authorizes a write or means user approval. A document is not ready merely because it has all headings. An explicit deferral is acceptable only if impact is understood and it does not block the stated next use. Otherwise the document remains Draft or the relevant work is blocked. “TBD” cannot conceal a material dependency.
+不要把个人偏好称为缺陷。检查所引用的来源，并说明其是否支持相关主张。如果反面证据可能改变结论，也应纳入。竞品中的功能不能证明用户需求。
 
-## Readiness for the next stage
+修订现有 PRD 时，梳理直接和间接影响：相关决策、能力和 Epic 边界、用户旅程、状态、不变量、业务规则、权限/数据、质量需求、优先级、风险、需求来源和验收标准。既要找出过时需求，也要发现遗漏的新需求。保护无关修改。写入前重新读取目标文件；如果文件内容已变化，不能再基于旧状态完成评审。
 
-Assess readiness against the user's stated next use (stakeholder review, product/design work, estimation, or implementation handoff), not against an abstract idea of a complete PRD. For each unresolved decision, assumption, or evidence gap, state briefly:
+根据对用户价值、正确性、信任/安全、返工成本和下一步阻塞程度的影响确定优先级。解释实际影响，不使用无依据的严重程度标签。
 
-- what remains unknown and which requirement, flow, user promise, or acceptance condition it affects;
-- whether it changes product scope, user-visible behavior, access/trust, or a material quality promise;
-- whether it blocks the stated next stage, can be safely decided in that stage, or can remain open without changing the promise;
-- the consequence and the smallest useful resolution or validation step.
+## 就绪度不等于审批
 
-Do not treat every missing interaction detail as a product decision. Recommend leaving details to design or implementation when they do not change user outcomes, business rules, access boundaries, or acceptance. Conversely, do not defer a product promise such as account ownership, data retention, recovery, or deletion merely because implementation will happen later. Keep such unresolved commitments explicit and lower readiness when they block the stated next use.
+- **草案**：仍有重要决策、证据或行为未明确；还不能作为下游设计的完整依据。
+- **评审就绪**：范围和行为已足够一致，可供相关方评审，已知缺口清晰可见。
+- **设计就绪**：已同意的范围和核心行为足够详细，可进入下游架构设计或估算；架构和实现细节仍不属于 PRD 范围。
 
-For development or estimation handoff, check that the agreed scope and non-goals, core end-to-end journeys, ownership/access boundaries, important state transitions and business rules, meaningful failure/recovery behavior, and observable acceptance outcomes are sufficiently clear. Flag gaps by their likely effect on user outcomes, trust, rework, or estimation. Do not fill them by prescribing architecture, storage, APIs, frameworks, or arbitrary numeric quality targets. If the user has not stated the next stage, give a readiness assessment for review and name what would need resolution before design or estimation; do not imply that a PRD alone authorizes implementation.
+这些标签只表示文档就绪度，不授权写入，也不代表用户已批准。章节齐全不等于文档就绪。只有当影响已明确且不会阻碍下一步承诺的范围时，才可接受明确延期；否则应保持草案状态或标明相关工作受阻。不能用“待定”（TBD）掩盖重要依赖。
 
-## Optional independent review
+## 面向下一阶段的就绪度
 
-For complex or risky work, if sub-agents are available and authorized, the main agent may delegate bounded independent research or skeptical review. Provide only relevant PRD/evidence; ask for counterexamples and source verification, and withhold a suspected answer when independence matters. Do not delegate ordinary simple work automatically.
+根据用户说明的下一步（相关方评审、Epic 细化、Story 拆分、产品/设计工作、估算或实施交接）评估就绪度，而不是依据抽象的“完整 PRD”标准。对于每个未决策项、假设或证据缺口，简要说明：
 
-The main agent owns user communication and any write. It checks returned evidence at source, seeks counterevidence, resolves conflicts, and fills gaps. A sub-agent cannot approve or modify the PRD. Do not recurse. If unavailable or unsuitable, self-review; state when no independent review occurred if relevant.
+- 尚不明确的内容，以及它影响哪个需求、流程、用户承诺或验收条件；
+- 它是否改变产品范围、用户可见行为、访问/信任边界或重要质量承诺；
+- 它是否阻塞下一阶段、可安全地留到该阶段决策，或可以保持开放而不改变承诺；
+- 其后果，以及成本最低且有用的解决或验证步骤。
 
-## Present, confirm, save
+不要把每个缺失的交互细节都当成产品决策。如果细节不会改变用户结果、业务规则、访问边界或验收，应建议留到设计或实现阶段。反过来，不能仅因实现稍后才开始，就把账户归属、数据保留、恢复或删除等产品承诺延期。应明确列出这些未解决承诺；如果它们会阻塞下一阶段，就降低就绪度。
 
-Before saving a new or revised PRD, show the complete proposed document, including the proposed version-history entry. The user can request changes, disagree, pause, or cancel. Re-review material changes and repeat confirmation. If the user explicitly chooses approval from a review summary, include the proposed version-history entry with the agreed scope, key behavior, exclusions, assumptions/deferrals, and material risks, then obtain explicit agreement to that summary as the approval basis.
+对于 Epic 或 Story 交接，检查已同意的范围和非目标、核心端到端旅程、所有权/访问边界、重要状态转换与业务规则、有意义的失败/恢复行为，以及可观察的验收结果是否足够清楚。按其对用户结果、信任、返工或拆分的可能影响标记缺口。不要以指定架构、存储、API、框架或任意数字化质量目标的方式填补缺口。如果用户没有说明下一步阶段，则给出进入 Epic 细化的就绪度，并指出进入 Story 或 Plan 前需要解决的事项；不要暗示仅凭 PRD 就可以开始实现。
 
-Require explicit approval of content and consent to save. “Looks good” is sufficient only if its referent is unambiguous and it clearly approves saving; otherwise clarify. Interview answers or “continue” do not approve the document. If approved content materially changes or a concurrent edit affects it, obtain approval again.
+## 可选的独立评审
 
-After approval, write only the agreed `PRD.md` and verify the written content against approval. Report the actual path, readiness assessment, and meaningful limitations. Do not describe readiness as sign-off.
+对于复杂或高风险工作，仅在子代理可用且已获授权时，主代理才可委派有明确边界的独立质疑式评审。只提供相关 PRD 和证据；要求其寻找反例。若保持独立性很重要，不要提供预设答案或疑似问题。不要自动委派普通的简单工作。
+
+主代理负责与用户沟通和所有写入操作。主代理必须回到原始来源核对返回证据、寻找反面证据并补足缺口。子代理不能批准或修改 PRD。不要继续递归委派。若无法委派或不适合委派，则自行评审；如有必要，说明没有进行独立评审。
+
+## 展示、确认与保存
+
+保存新建或修订的 PRD 前，展示完整提案，包括 frontmatter、拟议的版本历史条目、开放决策和需求追踪中尚未确定的字段。用户可以要求修改、不同意、暂停或取消。对实质性改动重新评审并再次确认。如果用户明确表示根据评审摘要批准，应将拟议的版本历史条目与已达成一致的范围、关键行为、排除项、假设/延期事项和重要风险一并展示，然后明确询问用户是否同意以该摘要作为批准依据。
+
+必须获得用户对内容的明确批准，以及保存该内容的明确同意。只有当“看起来不错”指向明确且清楚表示批准保存时，它才足够；否则应要求明确批准。评审讨论或“继续”不代表批准文档。如果已批准内容发生实质变化，或并发编辑影响文档，应重新取得批准。
+
+批准后，只写入已同意的 `PRD.md`，并根据批准内容核实写入结果。报告实际路径、就绪度评估和重要限制。不要把就绪度描述成审批。

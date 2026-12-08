@@ -1,6 +1,0 @@
-interface:
-  display_name: "Implement Spec"
-  short_description: "Implement a spec's local ticket graph"
-  default_prompt: "Use $sdd-implement-spec to implement the ready tickets for this approved spec and verify it end to end."
-policy:
-  allow_implicit_invocation: false

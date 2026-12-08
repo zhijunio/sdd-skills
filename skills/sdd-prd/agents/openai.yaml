@@ -1,0 +1,6 @@
+interface:
+  display_name: "PRD 创建"
+  short_description: "将已确定的产品决策整理为 PRD，或评估现有产品需求文档"
+  default_prompt: "使用 $sdd-prd 将已确认的产品决策（来自对话或可选简报）整理为包含 Epic 地图的 PRD，或评估现有 PRD；不要在本技能中进行需求澄清。"
+policy:
+  allow_implicit_invocation: false

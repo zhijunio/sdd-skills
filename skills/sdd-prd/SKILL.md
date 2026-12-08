@@ -1,55 +1,55 @@
 ---
 name: sdd-prd
-description: Develop product requirements through evidence-led discovery, domain modeling, and user consensus; assess existing PRDs when requested. Use for product scope, behavior, and acceptance.
+description: 将已经确认的产品决策（来自对话或可选简报）整理为 PRD，并评估或修订现有 PRD；不负责需求发现、方案发散或用户访谈。
+license: MIT
 metadata:
-  short-description: Develop product requirements through consensus
+  version: "0.0.1"
 ---
 
-# sdd-prd
+# PRD 创建
 
-Help define agreed product requirements and assess existing PRDs when requested. Keep the PRD focused on product needs and business language; do not prescribe technical implementation.
+将已经确定的产品需求整理为可评审、可交接的 PRD，或按需评估现有 PRD。PRD 应聚焦产品需要和业务语言，不应规定技术实现。本技能不负责发现需求、澄清方案、主持访谈或替用户做产品决策。
 
-## When to Use
+## 适用场景
 
-Use this skill when the user wants to establish or change product requirements, or assess an existing PRD. Use another workflow for technical design or implementation specifications.
+用户已经通过 `sdd-discovery` 或其他明确的上游流程确认产品问题、用户、目标、范围和关键行为，现在需要建立或调整 PRD，或评估现有 PRD 时使用此技能。确认结果可以来自当前对话，也可以来自可选的产品决策简报。入口判断和缺口识别由 `sdd-route` 负责；需求发现、方案探索、用户访谈、外部研究和草稿质疑由 `sdd-discovery` 编排；Epic、Story、架构设计和 Plan 使用相应下游工作流程。
 
-## Principles
+## 原则
 
-- Inspect project evidence before asking questions. Distinguish facts, current behavior, user-approved decisions, inferences, recommendations, and unresolved items.
-- Reach agreement on consequential product decisions and domain language before detailed requirements rely on them. Ask in grouped rounds when independent questions are ready.
-- Use the fixed 10-section PRD structure in [references/requirements.md](references/requirements.md). Keep each section focused; put optional appendices after the 10 sections and Version history last, outside the 10 sections.
-- Model the business, not the database. Record agreed domain terms in the PRD; keep technical implementation out.
+- 以当前对话中已确认的产品决策或已批准的产品决策简报为输入。读取输入材料，区分已确认决策、当前行为、推断、建议和未解决事项；不要在本技能中补做需求澄清。
+- 不把缺失或冲突的产品决策默认为授权。关键输入不足时报告阻塞项，并交回需求发现、访谈、研究或草稿评审流程。
+- 使用 [references/requirements.md](references/requirements.md) 规定的 9 个核心章节和文档元数据。PRD 必须提供能力与 Epic 地图，但不编写 Story 或实现计划。每节聚焦其职责；可选附录放在 9 个核心章节之后，版本历史放在附录之后作为最后一节。
+- 描述业务，而不是数据库。将达成一致的领域术语记录在 PRD 中；技术实现细节留在 PRD 之外。
 
-## Workflow
+## 工作流程
 
-1. **Inspect.** Read applicable instructions, the target document if present, and relevant product materials. Identify the requested outcome and preserve unrelated content.
-2. **Clarify.** Verify facts and resolve only the product decisions or business terms needed for the request. When developing requirements, read [references/discovery.md](references/discovery.md) and [references/interview.md](references/interview.md) as relevant.
-3. **Handle the request.** If the user wants requirements established or changed, agree on consequential decisions and domain language, then draft or revise the PRD using [references/requirements.md](references/requirements.md). If the user asks only for assessment, evaluate the existing PRD and report findings without drafting or editing.
-4. **Check.** Review evidence, consistency, coverage, terminology, and readiness using [references/review.md](references/review.md). Assessment-only requests end with the findings.
-5. **Confirm and save changes.** For a new or revised PRD, show the complete proposed document, obtain explicit approval of its content and consent to save, then write only the approved version and verify it against that approval.
+1. **检查输入。** 阅读适用的项目指引、上游来源材料、已有目标文档和现有 PRD。若使用文件形式的发现简报，确认其 `state: approved`；若使用当前对话，确认用户明确批准了产品决策集合，不要求它事先命名为“产品决策简报”。只有明确确认的等价输入才可走直接 PRD 路径。确认用户需要的是文档化或评估，并保留无关内容。
+2. **检查输入完整性。** 确认产品问题、用户、目标、范围、关键流程、领域规则和验收意图已经由用户或上游材料确定。发现关键决策缺失、冲突或未经确认时，只报告阻塞项和应返回的上游流程，不通过提问、研究或推荐在本技能中解决。
+3. **处理请求。** 若用户要建立或调整需求，使用 [references/requirements.md](references/requirements.md) 的 frontmatter 和可复制骨架，把已确定内容整理为 PRD，并为每个独立产品能力划分 Epic。没有依据的元数据留空；上游明确保留的未知项记录在开放决策中。若用户只要求评估，则检查现有 PRD 并报告结果，不起草或编辑文件。
+4. **复核。** 使用 [references/review.md](references/review.md) 检查来源一致性、结构、覆盖、术语和就绪度。仅评估请求在报告发现后结束；发现需要产品决策的缺口时，不在本技能中补全。
+5. **确认并保存。** 新建或修订 PRD 时，先展示完整提案，明确取得用户对内容的批准和保存同意，然后只写入已批准版本，并对照批准内容核实写入结果。
 
-For product framing, research, and evidence, read [references/discovery.md](references/discovery.md). Load only references relevant to the current task.
+## 约束
 
-## Constraints
+- `PRD.md` 是唯一持久化的业务交付物。不要保存草稿、访谈记录、决策日志或独立的领域模型文档。
+- 不将不同请求结果视为独立模式。遵循同一工作流程，只执行当前结果所需的步骤；仅评估请求在报告发现后结束，绝不写入文件。
+- 本技能不进行需求发现、方案发散、用户访谈、外部研究或草稿质疑；这些活动应由 `sdd-discovery` 完成并作为输入提供。用户暂停或取消时不得写入。
+- 如果目标路径已有 PRD，应保留并视为修订，不要另建文档替代，除非用户明确要求。修改前重新读取；保留无关内容和并发编辑；如果已批准内容发生实质变化，应重新取得批准。
+- 数据库设计和其他技术实现细节必须留在 PRD 之外。相关约束只描述为产品边界或可观察结果。
 
-- `PRD.md` is the only persistent business deliverable. Do not save drafts, interview records, decision logs, or standalone domain-model artifacts.
-- Do not treat these request outcomes as separate modes. Follow the same workflow, doing only the steps needed for the requested outcome; assessment-only requests end after reporting findings and never write files.
-- Interview answers, recommendations accepted, and readiness labels do not approve the PRD. Pause or cancellation means no write.
-- If the target path already contains a PRD, preserve it. Treat requested changes as revisions; do not replace it with a new document unless the user explicitly asks. Before changing it, reread it, preserve unrelated and concurrent edits, and obtain approval again if approved content materially changes.
-- Keep database design and all other technical implementation outside the PRD. State relevant constraints only as product boundaries or observable outcomes.
+## 输出
 
-## Output
+- 新建或修订的 PRD：默认在项目根目录保存一份 `PRD.md`，用户指定其他路径时按其指定路径执行。
+- 仅评估：在对话中报告发现和就绪度，不修改文件。
+- 使用 [references/requirements.md](references/requirements.md) 中规定的 9 节核心结构和文档元数据。相关附录放在第 9 节之后；版本历史放在附录之后作为最后一节，不属于核心章节。只记录上游已识别的尚未解决决策和已同意的延期事项，不在 PRD 中现场澄清。
 
-- A new or revised PRD: one `PRD.md` at the project root unless the user specifies another path. Match its language to the user and project.
-- Assessment only: findings and readiness in the conversation; do not modify files.
-- Use the fixed 10-section core in [references/requirements.md](references/requirements.md). Add relevant appendices after section 10 and put Version history after them as the final section; it is not a second or core section. Keep unresolved decisions and accepted deferrals explicit.
+## 验证
 
-## Verification
-
-- Confirm the 10 core sections and required fields are present, the functional-requirement table has ID, requirement, priority, and acceptance columns, and Version history follows any appendices as the final section. Ensure its version and date match Basic information.
-- Confirm goals connect to users, scope, requirements, flows, and acceptance.
-- Confirm material domain terms and model relationships are agreed or explicitly deferred.
-- Check that recommendations are not presented as confirmed decisions and that the PRD contains no technical implementation choices.
-- Assess readiness for the user's stated next stage. For material open decisions, assumptions, and evidence gaps, state what they affect, whether they block that stage or can be resolved there, and the consequence or smallest useful next step. Distinguish product commitments from interaction details that can safely be left to design.
-- For development or estimation handoff, check scope/non-goals, end-to-end journeys, access boundaries, important rules and state changes, meaningful failure/recovery behavior, and observable acceptance. Report consequential gaps without filling them with technical design or unsupported targets.
-- After saving, compare the written file with the approved content and report its path and readiness.
+- 确认文档元数据、9 个核心章节和必需字段齐全；能力与 Epic 地图覆盖所有重要目标和范围；产品需求表包含 Epic、编号、需求、优先级、验收标准和来源场景；版本历史位于附录之后的最后一节；已批准文档的版本历史与 frontmatter 一致。
+- 确认目标关联到用户、范围、Epic、需求、流程和验收标准。
+- 确认每个 Epic 对应一个完整用户能力，有目标结果、边界、依赖和完成条件；不要按团队、页面、API、数据库或交付阶段划分 Epic。
+- 确认重要领域术语和模型关系来自已确定的输入，或明确标为上游延期；不要自行提出或确认新的产品决策。
+- 确认输入中的建议没有被写成已确认决策，且 PRD 没有技术实现选择。
+- 根据用户说明的下一阶段评估就绪度。对于重要的开放决策、假设和证据缺口，说明其影响、是否阻塞该阶段或可在该阶段解决，以及后果或成本最低的有效下一步。区分产品承诺与可安全留到设计阶段的交互细节。
+- 面向开发或估算交接时，检查范围/非目标、端到端旅程、访问边界、重要规则和状态变化、有意义的失败/恢复行为，以及可观察的验收标准。报告重要缺口，不用架构设计或无依据的目标值来填补。
+- 保存后，对照已批准内容核查写入的文件，并报告其路径和就绪度。

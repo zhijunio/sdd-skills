@@ -1,6 +1,6 @@
 interface:
-  display_name: "Implement"
-  short_description: "Implement one approved slice"
-  default_prompt: "Use $sdd-implement to build this approved spec or ticket with focused TDD."
+  display_name: "实现 Story"
+  short_description: "按已批准 Story 和 Plan 完成端到端实现"
+  default_prompt: "使用 $sdd-implement 按已批准 Story 和 Plan 实现；必须先调用 $tdd 完成 Red-Green-Refactor，再执行 Plan 声明的编译、测试和覆盖率检查。"
 policy:
   allow_implicit_invocation: false

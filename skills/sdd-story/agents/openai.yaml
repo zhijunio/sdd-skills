@@ -1,0 +1,6 @@
+interface:
+  display_name: "Story 创建"
+  short_description: "将已批准 Epic 拆分为可独立验证的端到端 Story"
+  default_prompt: "使用 $sdd-story 将已批准 Epic 拆分为端到端 Story；不要按前端、后端或数据库层拆分。"
+policy:
+  allow_implicit_invocation: false
