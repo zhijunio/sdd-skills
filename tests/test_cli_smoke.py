@@ -115,6 +115,27 @@ class CliSmokeTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 2)
 
+    def test_party_mode_ignores_invalid_project_override_and_uses_builtin_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            invalid_config = Path(directory) / "parties.toml"
+            for content in ("this = [not valid", 'settings = "wrong type"'):
+                with self.subTest(content=content):
+                    invalid_config.write_text(content, encoding="utf-8")
+                    result = self.run_script(
+                        "skills/party-mode/scripts/resolve_party.py",
+                        "--skill-root",
+                        str(ROOT / "skills/party-mode"),
+                        "--project-root",
+                        directory,
+                        "--config",
+                        str(invalid_config),
+                    )
+
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    payload = json.loads(result.stdout)
+                    self.assertEqual(payload["party"]["id"], "general-roundtable")
+                    self.assertIn(str(invalid_config), result.stderr)
+
     def test_party_memory_parallel_append(self):
         with tempfile.TemporaryDirectory() as directory:
             processes = [

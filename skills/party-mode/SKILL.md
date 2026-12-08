@@ -14,6 +14,7 @@ metadata:
 ## 约定
 
 - `{skill-root}` 是本技能目录；`{project-root}` 是当前工作区根目录。
+- `resolve_party.py` 使用标准库 `tomllib`，需要 Python 3.11 或更高版本。
 - 内置角色和 party 位于 `{skill-root}/assets/parties.toml`。
 - 项目级覆盖配置默认放在当前工作目录的 `docs/party-mode/parties.toml`，也可以通过 `--config` 指定其他文件。
 - 使用 `{skill-root}/scripts/resolve_party.py` 解析角色、party、运行模式和记忆开关。
@@ -31,7 +32,7 @@ metadata:
      --project-root "{project-root}"
    ```
 
-   如果配置文件不存在，使用内置配置继续。配置解析失败时说明问题，并使用内置配置；不要因此阻塞圆桌。
+   如果项目覆盖配置不存在或无法读取/解析，说明问题并使用内置配置继续；内置配置自身损坏时报告错误。
 
 2. 如果用户想创建或修改可复用的 party、角色或焦点小组，读取并遵循 [创建 party](references/create-party.md)。否则继续运行当前 party。
 

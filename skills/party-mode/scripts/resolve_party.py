@@ -44,13 +44,21 @@ def read_toml(path: Path) -> dict[str, Any]:
 def merge_tables(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     """Merge settings and keyed role/party tables without mutating inputs."""
     result: dict[str, Any] = dict(base)
-    settings = dict(base.get("settings", {}) or {})
-    settings.update(override.get("settings", {}) or {})
+    settings = base.get("settings", {}) or {}
+    overrides = override.get("settings", {}) or {}
+    if not isinstance(settings, dict) or not isinstance(overrides, dict):
+        raise ValueError("settings must be a table")
+    settings = dict(settings)
+    settings.update(overrides)
     result["settings"] = settings
 
     for section in ("roles", "parties"):
-        entries = dict(base.get(section, {}) or {})
-        for key, value in (override.get(section, {}) or {}).items():
+        entries = base.get(section, {}) or {}
+        overrides = override.get(section, {}) or {}
+        if not isinstance(entries, dict) or not isinstance(overrides, dict):
+            raise ValueError(f"{section} must be a table")
+        entries = dict(entries)
+        for key, value in overrides.items():
             previous = entries.get(key)
             if isinstance(previous, dict) and isinstance(value, dict):
                 merged = dict(previous)
@@ -74,10 +82,19 @@ def config_paths(skill_root: Path, project_root: Path, explicit: str | None) -> 
 def load_config(skill_root: Path, project_root: Path, explicit: str | None) -> tuple[dict[str, Any], list[str]]:
     config: dict[str, Any] = {"settings": {}, "roles": {}, "parties": {}}
     loaded: list[str] = []
-    for path in config_paths(skill_root, project_root, explicit):
+    for index, path in enumerate(config_paths(skill_root, project_root, explicit)):
         if not path.is_file():
             continue
-        config = merge_tables(config, read_toml(path))
+        try:
+            config = merge_tables(config, read_toml(path))
+        except ValueError as exc:
+            if index == 0:
+                raise
+            print(
+                f"warning: ignoring invalid project configuration {path}: {exc}; using the available built-in configuration",
+                file=sys.stderr,
+            )
+            continue
         loaded.append(str(path))
     return config, loaded
 
