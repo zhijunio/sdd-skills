@@ -894,7 +894,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     try:
         return args.func(args)
-    except (FileNotFoundError, GitError, LedgerError) as e:
+    except (OSError, UnicodeError, GitError, LedgerError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 

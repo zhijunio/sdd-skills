@@ -7,7 +7,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://www.python.org/"><img alt="Python 3.9+; some skill tools require 3.11+" src="https://img.shields.io/badge/python-3.9%2B%20(tool%20specific)-blue.svg"></a>
-  <a href="tests/"><img alt="Tests: 10 cases" src="https://img.shields.io/badge/tests-10%20cases-blue.svg"></a>
+  <a href="tests/"><img alt="Tests: 15 cases" src="https://img.shields.io/badge/tests-15%20cases-blue.svg"></a>
   <a href="skills/"><img alt="Agent skills: 14" src="https://img.shields.io/badge/agent%20skills-14-blue.svg"></a>
   <a href="#流程"><img alt="Main SDD workflow: design, plan, implement" src="https://img.shields.io/badge/workflow-design%20%C2%B7%20plan%20%C2%B7%20implement-0ea5e9.svg"></a>
 </p>
@@ -47,7 +47,7 @@ brainstorming（按需澄清） → sdd-design → sdd-plan ┬→ sdd-implement
 
 在支持 Agent skills 的宿主中，直接调用对应技能，例如 `$brainstorming`、`$sdd-design`、`$sdd-plan`、`$sdd-implement`、`$sdd-subagent-implement` 或 `$sdd-tdd`。技能目录中的 `SKILL.md` 是行为定义，`agents/openai.yaml` 是宿主元数据。
 
-仓库检查与 `deep-recon` 支持 Python 3.9+；`party-mode`、`brainstorming` 和 `draft-critique` 的辅助脚本需要 Python 3.11+。项目脚本只使用 Python 3：
+仓库检查与 `deep-recon` 支持 Python 3.9+；`party-mode`、`brainstorming` 和 `draft-critique` 的辅助脚本需要 Python 3.11+。由于测试会启动这些辅助脚本，完整测试套件需要 Python 3.11+。项目脚本只使用 Python 3：
 
 ```sh
 python3 scripts/check_repo.py

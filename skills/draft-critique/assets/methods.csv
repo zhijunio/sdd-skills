@@ -14,7 +14,7 @@ num,direction,method_name,description,form,tier,aliases
 13,premise,质疑问题本身,追问当前表述的问题是否就是真正要解决的问题。,给出原问题、更贴切的问题，以及草稿改为解决它时会是什么样子。,core,Question the Question; Reframe the Question
 14,premise,抽象层级调整,向上一层问为什么，再向下一层问怎么做，确定合适层级。,分别从高一层和低一层重述草稿，并指出它适合放在哪个层级。,core,Abstraction Laddering
 15,simplify,减法审查,检查移除内容是否能改善草稿，挑战遇事就添加的习惯。,逐条写出可移除内容及其得失，再给出精简后的草稿。,core,Subtraction; 做减法
-16,simplify,奥卡姆剃刀,找出能够完成任务的最简单版本。,列出候选版本，指出其中足以完成任务的最简版本。,more,Occam's Razor; Occam's Razor Application
+16,simplify,奥卡姆剃刀,找出能够完成任务的最简单版本。,列出候选版本，指出其中足以完成任务的最简版本。,more,Occam's Razor; Occam's Razor StandardsDemoApplication
 17,simplify,按读者调整,让深度和细节与目标读者的需要匹配。,写明读者及其需要，逐处指出信息过多或不足的段落。,core,Adjust for Audience; Expand or Contract for Audience
 18,simplify,费曼技巧,尝试用简单语言讲清楚，标出每个解释卡住的位置。,面向聪明的十二岁读者解释草稿，把每处讲不通的地方标为缺口。,core,Feynman Technique
 19,simplify,问题分解,把整体拆成可独立解决的部分。,列出各独立部分、重新组合的顺序，以及草稿原有拆分的差异。,core,Problem Decomposition

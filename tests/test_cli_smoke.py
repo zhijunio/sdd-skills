@@ -20,6 +20,7 @@ class CliSmokeTests(unittest.TestCase):
             cwd=ROOT,
             capture_output=True,
             text=True,
+            encoding="utf-8",
             check=False,
         )
 
@@ -42,6 +43,21 @@ class CliSmokeTests(unittest.TestCase):
             errors = check_repo.check(root)
             self.assertTrue(any("missing link target" in error for error in errors))
             self.assertTrue(any("unknown skill $missing" in error for error in errors))
+
+    def test_repo_check_rejects_agent_field_in_wrong_section(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            skill = root / "skills" / "demo"
+            (skill / "agents").mkdir(parents=True)
+            (skill / "SKILL.md").write_text("---\nname: demo\n---\n", encoding="utf-8")
+            (skill / "agents" / "openai.yaml").write_text(
+                "interface:\n  display_name: demo\n  short_description: demo\n"
+                "  default_prompt: use $demo\n  allow_implicit_invocation: true\npolicy:\n",
+                encoding="utf-8",
+            )
+
+            errors = check_repo.check(root)
+            self.assertTrue(any("policy.allow_implicit_invocation" in error for error in errors))
 
     def test_repo_check_rejects_link_outside_root(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -91,6 +107,19 @@ class CliSmokeTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertEqual(json.loads(result.stdout)["dangling_markers"], [1])
 
+    def test_research_citation_check_reports_invalid_utf8_without_traceback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report.md"
+            report.write_bytes(b"\xff")
+            result = self.run_script(
+                "skills/deep-recon/scripts/recon_kit.py",
+                "citations",
+                str(report),
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("error:", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
     def test_cli_help(self):
         for script in (
             "skills/brainstorming/scripts/brain.py",
@@ -108,12 +137,109 @@ class CliSmokeTests(unittest.TestCase):
                 "remember",
                 "--dir",
                 directory,
+                "--project-root",
+                directory,
                 "--party",
                 "../outside",
                 "--text",
                 "blocked",
             )
             self.assertEqual(result.returncode, 2)
+
+    def test_party_memory_rejects_directory_outside_project(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            root.mkdir()
+            outside = Path(directory) / "outside"
+            result = self.run_script(
+                "skills/party-mode/scripts/party_memory.py",
+                "remember",
+                "--dir",
+                str(outside),
+                "--project-root",
+                str(root),
+                "--party",
+                "smoke",
+                "--text",
+                "blocked",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(outside.exists())
+
+            authorized = self.run_script(
+                "skills/party-mode/scripts/party_memory.py",
+                "remember",
+                "--dir",
+                str(outside),
+                "--project-root",
+                str(root),
+                "--allow-external",
+                "--party",
+                "smoke",
+                "--text",
+                "authorized",
+            )
+            self.assertEqual(authorized.returncode, 0, authorized.stderr)
+            self.assertTrue((outside / "smoke" / "memory.md").is_file())
+
+    def test_party_memory_rejects_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            root.mkdir()
+            outside = Path(directory) / "outside"
+            outside.mkdir()
+            docs = root / "docs"
+            docs.mkdir()
+            try:
+                (docs / "memories").symlink_to(outside, target_is_directory=True)
+            except (NotImplementedError, OSError) as exc:
+                self.skipTest(f"directory symlinks are unavailable: {exc}")
+
+            result = self.run_script(
+                "skills/party-mode/scripts/party_memory.py",
+                "remember",
+                "--dir",
+                "docs/memories",
+                "--project-root",
+                str(root),
+                "--party",
+                "smoke",
+                "--text",
+                "blocked",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse((outside / "smoke" / "memory.md").exists())
+
+    def test_party_memory_recall_returns_saved_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            root.mkdir()
+            base_args = (
+                "--dir",
+                "docs/party-mode/memories",
+                "--project-root",
+                str(root),
+                "--party",
+                "smoke",
+            )
+            saved = self.run_script(
+                "skills/party-mode/scripts/party_memory.py",
+                "remember",
+                *base_args,
+                "--text",
+                "saved conclusion",
+            )
+            self.assertEqual(saved.returncode, 0, saved.stderr)
+
+            recalled = self.run_script(
+                "skills/party-mode/scripts/party_memory.py",
+                "recall",
+                *base_args,
+            )
+            self.assertEqual(recalled.returncode, 0, recalled.stderr)
+            payload = json.loads(recalled.stdout)
+            self.assertEqual(payload["entries"], 1)
+            self.assertEqual(payload["memory"], "- saved conclusion\n")
 
     def test_party_mode_ignores_invalid_project_override_and_uses_builtin_config(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -146,6 +272,8 @@ class CliSmokeTests(unittest.TestCase):
                         "remember",
                         "--dir",
                         directory,
+                        "--project-root",
+                        directory,
                         "--party",
                         "smoke",
                         "--text",
@@ -155,6 +283,7 @@ class CliSmokeTests(unittest.TestCase):
                     stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE,
                     text=True,
+                    encoding="utf-8",
                 )
                 for index in range(8)
             ]
@@ -164,6 +293,8 @@ class CliSmokeTests(unittest.TestCase):
                 "skills/party-mode/scripts/party_memory.py",
                 "recall",
                 "--dir",
+                directory,
+                "--project-root",
                 directory,
                 "--party",
                 "smoke",

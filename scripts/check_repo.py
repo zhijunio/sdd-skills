@@ -46,6 +46,19 @@ def markdown_targets(path: Path, root: Path, errors: list[str]) -> None:
                 errors.append(f"{path}: missing link anchor #{anchor}")
 
 
+def yaml_section(text: str, name: str) -> str:
+    lines = text.splitlines()
+    start = next((index for index, line in enumerate(lines) if line == f"{name}:"), None)
+    if start is None:
+        return ""
+    body = []
+    for line in lines[start + 1 :]:
+        if line and not line[0].isspace() and not line.lstrip().startswith("#"):
+            break
+        body.append(line)
+    return "\n".join(body)
+
+
 def check(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     skill_dirs = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
@@ -71,16 +84,20 @@ def check(root: Path = ROOT) -> list[str]:
             errors.append(f"{skill_dir}: missing agents/openai.yaml")
             continue
         agent_text = agent_file.read_text(encoding="utf-8")
-        for section in ("interface", "policy"):
-            if not re.search(rf"^{re.escape(section)}:\s*$", agent_text, re.M):
+        sections = {name: yaml_section(agent_text, name) for name in ("interface", "policy")}
+        for section, fields in (
+            ("interface", ("display_name", "short_description", "default_prompt")),
+            ("policy", ("allow_implicit_invocation",)),
+        ):
+            if not sections[section]:
                 errors.append(f"{agent_file}: missing {section} section")
-        for field in ("display_name", "short_description", "default_prompt", "allow_implicit_invocation"):
-            match = re.search(rf"^\s+{re.escape(field)}:\s*(.+?)\s*$", agent_text, re.M)
-            if not match or not match.group(1).strip().strip('"'):
-                errors.append(f"{agent_file}: missing {field}")
-        implicit = re.search(r"^\s+allow_implicit_invocation:\s*(true|false)\s*$", agent_text, re.M)
+            for field in fields:
+                match = re.search(rf"^  {re.escape(field)}:\s*(.+?)\s*$", sections[section], re.M)
+                if not match or not match.group(1).strip().strip('"'):
+                    errors.append(f"{agent_file}: missing {section}.{field}")
+        implicit = re.search(r"^  allow_implicit_invocation:\s*(true|false)\s*$", sections["policy"], re.M)
         if not implicit:
-            errors.append(f"{agent_file}: allow_implicit_invocation must be true or false")
+            errors.append(f"{agent_file}: policy.allow_implicit_invocation must be true or false")
         for reference in re.findall(r"\$([a-z][a-z0-9-]*)", agent_text):
             if reference not in skill_names:
                 errors.append(f"{agent_file}: references unknown skill ${reference}")

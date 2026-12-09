@@ -14,7 +14,7 @@ num,direction,method_name,description,form,tier,aliases
 13,premise,Question the Question,Ask whether the stated problem is the real problem,"The stated problem, the better problem, and what the draft becomes if it solves that one",core,Reframe the Question
 14,premise,Abstraction Laddering,"Move up for why and down for how, then pick the altitude","The draft restated one level up and one level down, and which altitude it should sit at",core,
 15,simplify,Subtraction,"Improve by removing, against the habit of adding","What to remove, one line each with what is lost and gained, then the leaner draft",core,
-16,simplify,Occam's Razor,Keep the simplest version that is still sufficient,"The competing versions, and the simplest one that still does the job",more,Occam's Razor Application
+16,simplify,Occam's Razor,Keep the simplest version that is still sufficient,"The competing versions, and the simplest one that still does the job",more,Occam's Razor StandardsDemoApplication
 17,simplify,Adjust for Audience,Match depth and detail to who will read it,"Who reads it, what they need, and each passage that is too much or too little for them",core,Expand or Contract for Audience
 18,simplify,Feynman Technique,"Explain it simply, every stall is a gap","The draft explained to a smart twelve-year-old, every place the explanation stalls marked as a gap",core,
 19,simplify,Problem Decomposition,Split the whole into parts that can be solved alone,"The whole split into independent parts, each solvable on its own, the order to reassemble, and where the draft's split differs",core,
