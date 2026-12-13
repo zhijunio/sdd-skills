@@ -1,6 +1,0 @@
-interface:
-  display_name: "串行实现"
-  short_description: "按批准计划逐项执行并验证"
-  default_prompt: "使用 $sdd-implement 按已批准计划串行实现，逐项记录进度和验证结果，完成后做独立整体评审并汇报。"
-policy:
-  allow_implicit_invocation: false
