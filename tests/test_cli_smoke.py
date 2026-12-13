@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,6 +29,19 @@ class CliSmokeTests(unittest.TestCase):
         result = self.run_script("scripts/check_repo.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue(json.loads(result.stdout)["ok"])
+
+    def test_brainstorming_standalone(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            skill = root / "skills" / "brainstorming"
+            shutil.copytree(ROOT / "skills" / "brainstorming", skill)
+            self.assertEqual(check_repo.check(root), [])
+            result = subprocess.run(
+                [sys.executable, str(skill / "scripts" / "brain.py"), "show", "Five Whys"],
+                cwd=root, capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Five Whys", result.stdout)
 
     def test_repo_check_rejects_bad_fixture(self):
         with tempfile.TemporaryDirectory() as directory:
