@@ -12,22 +12,22 @@
 
 动机不清时，先问一个开放问题。目标明确后，按需澄清关键决定或探索多个方向。默认在对话中总结已确认的内容、建议和未决项，不自动进入设计或开发。
 
-## 独立使用 design-doc
+## 独立使用 technical-design
 
-复制完整的 `skills/design-doc/` 目录即可使用。可以直接提供需求，也可以使用前面讨论过的摘要。
+复制完整的 `skills/technical-design/` 目录即可使用。可以直接提供需求，也可以使用前面讨论过的摘要。
 
-> $design-doc 读者可以私下向作者纠正文章错误，反馈内容不公开。请结合博客现有代码，说明数据如何提交、谁可以读取、提交失败后如何恢复，并给出验收场景。
+> $technical-design 读者可以私下向作者纠正文章错误，反馈内容不公开。请结合博客现有代码，说明数据如何提交、谁可以读取、提交失败后如何恢复，并给出验收场景。
 
-默认生成 `docs/designs/<feature-slug>.md`，已有文档约定时沿用项目路径。评审通过后，可把文档路径交给 Superpowers 的 `writing-plans` 或其他规划工具。
+默认在对话中给出技术方案，包括关键取舍、验收场景和待确认项。只有明确要求保存或更新文件时才写入。确认后的方案可直接交给 Superpowers 的 `writing-plans` 或其他规划工具。
 
-该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编。局部改动可使用[简版设计](skills/design-doc/references/template.md#局部改动示例)。涉及跨模块、权限或迁移时，按需补充[架构与契约](skills/design-doc/references/architecture.md)。交付前按[审查指引](skills/design-doc/references/review.md)检查是否遗漏关键决定和失败场景。
+该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编。局部改动可使用[简版设计](skills/technical-design/references/template.md#局部改动示例)。涉及跨模块、权限或迁移时，按需补充[架构与契约](skills/technical-design/references/architecture.md)。交付前按[审查指引](skills/technical-design/references/review.md)检查是否遗漏关键决定和失败场景。
 
 ## 技能目录
 
 | 技能 | 用途 |
 | --- | --- |
 | [brainstorming](skills/brainstorming/SKILL.md) | 澄清需求、探索创意和筛选方向 |
-| [design-doc](skills/design-doc/SKILL.md) | 根据需求和项目现状编写、修订或审查技术设计文档 |
+| [technical-design](skills/technical-design/SKILL.md) | 结合项目现状提出、完善或审查技术方案 |
 | [grilling](skills/grilling/SKILL.md) | 按问题之间的依赖关系分轮访谈，给出建议和理由 |
 | [forge-idea](skills/forge-idea/SKILL.md) | 检验想法中的假设和薄弱环节 |
 | [party-mode](skills/party-mode/SKILL.md) | 主持多角色圆桌讨论 |

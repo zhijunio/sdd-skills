@@ -31,7 +31,7 @@ class CliSmokeTests(unittest.TestCase):
         self.assertTrue(json.loads(result.stdout)["ok"])
 
     def test_standalone_skills(self):
-        for name in ("brainstorming", "design-doc"):
+        for name in ("brainstorming", "technical-design"):
             with self.subTest(skill=name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 shutil.copytree(ROOT / "skills" / name, root / "skills" / name)
