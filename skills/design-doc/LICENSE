@@ -3,8 +3,8 @@ Upstream author: Aleksei Kudriashov
 Source: https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c
 License declaration: https://github.com/aileron-tech/design-doc/blob/c9eb963fe877b8d5cadf94fe687346a76fc79a7c/README.md#license
 
-The template in references/template.md is reproduced unchanged.
-The skill instructions are adapted for standalone use in this repository.
+The instructions and references/template.md are adapted from the upstream
+skill for standalone use. Local additions cover architecture and design review.
 
 MIT License
 

@@ -20,14 +20,14 @@
 
 默认生成 `docs/designs/<feature-slug>.md`，已有文档约定时沿用项目路径。评审通过后，可把文档路径交给 Superpowers 的 `writing-plans` 或其他规划工具。
 
-该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编，保留[上游模板](skills/design-doc/references/template.md)，具体适配见[技能说明](skills/design-doc/SKILL.md)。
+该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编。局部改动可使用[简版设计](skills/design-doc/references/template.md#局部改动示例)。涉及跨模块、权限或迁移时，按需补充[架构与契约](skills/design-doc/references/architecture.md)。交付前按[审查指引](skills/design-doc/references/review.md)检查是否遗漏关键决定和失败场景。
 
 ## 技能目录
 
 | 技能 | 用途 |
 | --- | --- |
 | [brainstorming](skills/brainstorming/SKILL.md) | 澄清需求、探索创意和筛选方向 |
-| [design-doc](skills/design-doc/SKILL.md) | 根据需求和项目现状编写或修订技术设计文档 |
+| [design-doc](skills/design-doc/SKILL.md) | 根据需求和项目现状编写、修订或审查技术设计文档 |
 | [grilling](skills/grilling/SKILL.md) | 按问题之间的依赖关系分轮访谈，给出建议和理由 |
 | [forge-idea](skills/forge-idea/SKILL.md) | 检验想法中的假设和薄弱环节 |
 | [party-mode](skills/party-mode/SKILL.md) | 主持多角色圆桌讨论 |

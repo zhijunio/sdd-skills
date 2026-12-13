@@ -1,117 +1,45 @@
-# Technical Design Document Template
+# 技术设计模板
 
-## Structure
+保留项目既有格式和用户语言。下列标题可以改名、合并或省略。每份设计都要让读者看懂目标和边界、现状、方案及理由、如何验收。只写与当前决定相关的内容，不留下占位符或空章节。
 
-```
-<Feature Name> Design Doc
-===========================
+## 局部改动示例
 
-Context and motivation
-----------------------
-[Why this feature/system is needed. Include background, problem statement, and what prompted this work.]
+以下为假设场景。一个行为、一处边界就能说清时，用几段话即可。
 
-Goals:
-- [Primary objectives this design aims to achieve]
+> **文章目录折叠 · 草稿**
+>
+> **现状和范围**　目录始终展开，遮住窄屏正文。只改变初始展开状态，保留现有开关，不记忆用户选择。
+>
+> **方案**　复用目录组件的展开状态。首次加载时宽度小于 768px 则收起，否则展开。切换时同步可见性和按钮的展开属性，避免视觉状态与读屏反馈不一致。窗口缩放不重置用户选择。
+>
+> **验收**　在 767px 首次打开时目录收起，连续点击标题两次先展开再收起。在 768px 打开时保持展开。在窄屏展开后刷新，目录恢复收起。
 
-Non-goals for first implementation (v1):
-[Explicit scope limitations - what you're NOT doing in this iteration]
+## 涉及多个组件或关键风险时
 
-Implementation considerations
------------------------------
-[Key technical constraints, design principles, and decisions that shape the approach]
+从下面的结构中选用必要章节。若只有一个局部风险，直接在简版里补足该部分。
 
-High-level behavior
--------------------
-[End-to-end description of how the feature works from a user/system perspective]
+| 章节 | 需要回答的问题 |
+| --- | --- |
+| 背景与目标 | 谁遇到了什么问题？成功时能观察到什么变化？本次明确不做什么？ |
+| 现状与影响范围 | 现有入口、调用链、数据来源和消费者是什么？哪些行为必须保持不变？列出可核实的依据。 |
+| 方案与取舍 | 选择了哪种机制？有哪些现实限制？在哪种条件下另一个方案更合适？ |
+| 架构与职责 | 哪些组件发生变化？谁拥有状态、谁发起操作、谁承担恢复责任？ |
+| 核心流程 | 从触发到结果经历什么状态？在哪一步对外可见？中途失败会留下什么？ |
+| 数据设计 | 数据结构、唯一性、事务边界和生命周期如何满足约束？ |
+| 接口契约 | 哪些调用方会受影响？输入、输出、鉴权、错误和兼容性如何约定？ |
+| 界面与交互 | 用户在加载、空结果、成功、无权限和失败时能看到什么、能做什么？ |
+| 运行约束 | 权限、隐私、容量、性能目标和故障监测有哪些可核实的要求？ |
+| 迁移与回滚 | 新旧版本如何共存？用什么信号暂停发布？数据写入后还能否安全回退？ |
+| 验收与验证 | 每个目标对应哪些正常、边界及失败场景？如何观察结果和副作用？ |
+| 风险与未决项 | 哪些决定仍需确认？影响哪些行为？哪些风险已接受，哪些会阻止制定计划？ |
 
-<Domain-specific sections>
---------------------------
-[Add sections specific to your domain. Examples:
-- Discovery rules (for file/resource discovery features)
-- Data format and validation (for parsing/processing features)
-- API design (for service features)
-- State management (for stateful systems)
-- Rendering/Output model (for display features)]
+把影响多个模块的约束集中写一次，保留已确认的数值、单位、版本和例外条件。图表与正文使用相同名称。文档里说明组件如何协作，将任务顺序、具体编辑和验证命令留给开发计划。
 
-Error handling and UX
----------------------
-[How errors are surfaced, user-facing error messages, recovery flows]
+## 验收场景示例
 
-Update cadence / Lifecycle
---------------------------
-[When/how the feature updates, refreshes, or reloads]
+下例假设接口已约定按调用方和请求标识去重。每个场景都应能区分正确实现与一个具体的错误实现。
 
-Future-proofing
----------------
-[Design decisions made to support future enhancements without breaking changes]
-
-Implementation outline
-----------------------
-[High-level implementation steps organized by component/phase]
-
-Testing approach
-----------------
-[Unit tests, integration tests, manual testing procedures]
-
-Acceptance criteria
--------------------
-[Concrete, verifiable conditions that define "done"]
-```
-
-## Section Guidelines
-
-### Context and motivation
-- State the problem clearly in 1-2 sentences
-- Explain why now (what triggered this work)
-- Goals should be measurable outcomes, not implementation details
-- Non-goals prevent scope creep and set expectations
-
-### Implementation considerations
-- List constraints (performance, compatibility, security)
-- State design principles being followed
-- Call out trade-offs made and why
-
-### High-level behavior
-- Write as if explaining to a new team member
-- Use bullet points for step-by-step flows
-- Cover both happy path and edge cases
-
-### Domain-specific sections
-Adapt based on feature type:
-
-| Feature Type | Typical Sections |
-|--------------|------------------|
-| File processor | Discovery rules, Format validation, Output model |
-| API/Service | Endpoint design, Request/response schemas, Auth |
-| UI Feature | Component structure, State management, Rendering |
-| Data pipeline | Input sources, Transformations, Output sinks |
-| Integration | Protocol, Authentication, Error mapping |
-
-### Error handling and UX
-- Categorize errors (user error, system error, external failure)
-- Define error message format and tone
-- Specify recovery/retry behavior
-- Include logging and observability
-
-### Future-proofing
-- List anticipated future requirements
-- Explain how current design accommodates them
-- Note what would require breaking changes
-
-### Implementation outline
-Structure by logical phase:
-1. Core infrastructure/setup
-2. Main feature implementation
-3. Error handling and edge cases
-4. Polish and optimization
-
-### Testing approach
-- Unit: Pure function tests, validation logic
-- Integration: Component interactions, external systems
-- E2E/Manual: User workflows, visual verification
-
-### Acceptance criteria
-Write as testable statements:
-- "Given X, when Y, then Z"
-- Include both positive and negative cases
-- Reference specific behaviors from High-level behavior section
+| 目标 | 前提与操作 | 可观察的结果 |
+| --- | --- | --- |
+| 防止重复提交 | 首次写入已提交，但调用方未收到响应。用相同标识重发相同内容 | 返回原记录标识，查询只得到一条记录 |
+| 防止意外覆盖 | 同一调用方复用标识，发送不同内容 | 返回约定的冲突错误，原记录内容和数量不变 |
