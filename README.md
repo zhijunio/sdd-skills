@@ -24,6 +24,20 @@
 
 该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编。
 
+## 如何配合开发
+
+按任务选用，已有结论直接沿用。可以在对话中交接，无需先写文档或依次调用所有技能。
+
+| 任务 | 何时使用 | 交给下一步的内容 |
+| --- | --- | --- |
+| 澄清需求 | 目标或范围不清时用 `brainstorming` | 目标、非目标、验收示例和未决问题 |
+| 技术设计 | 有方案取舍或关键风险时用 `technical-design` | 方案、必须保持的行为和可复现的验收场景 |
+| 计划与实现 | Codex 可直接开发和测试。复杂任务可选用外部 Superpowers 的 `writing-plans`、`executing-plans` 或 `test-driven-development` | 代码变更、实际测试结果及未验证项 |
+| 代码评审 | 用 `code-review` 对照预期检查差异，修复后复测 | 有证据的问题、修复结果和剩余风险 |
+| Git 交付 | 只需提交时用 `git-commit`。明确要求推送、创建 PR 并合并时用 `git-ship` | 实际提交、检查和合并状态 |
+
+例如，修改复制成功文案可直接实现并检查按钮是否按时恢复。涉及私密纠错权限时，先确定谁能查看，再设计并验证无权用户直接访问时也读不到反馈。
+
 ## 技能目录
 
 | 技能 | 用途 |
