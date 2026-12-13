@@ -18,7 +18,7 @@
 
 > $technical-design 读者可以私下向作者纠正文章错误，反馈内容不公开。请结合博客现有代码，说明数据如何提交、谁可以读取、提交失败后如何恢复，并给出验收场景。
 
-默认在对话中先给推荐方案，再按风险说明取舍和验收场景。按[设计原则](skills/technical-design/references/design-principles.md)判断何时复用、何时保持独立，以及如何权衡复杂度与可靠性。只有明确要求保存或更新文件时才写入。确认后的方案可直接交给 Superpowers 的 `writing-plans` 或其他规划工具。
+默认在对话中先给推荐方案，再按风险说明取舍和验收场景。根据[可测试性设计](skills/technical-design/references/testability.md)说明如何复现关键行为、观察结果和选择测试层级。按[设计原则](skills/technical-design/references/design-principles.md)判断何时复用、何时保持独立，以及如何权衡复杂度与可靠性。只有明确要求保存或更新文件时才写入。确认后的方案可直接交给 Superpowers 的 `writing-plans` 或其他规划工具。
 
 该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编。局部改动可使用[简版设计](skills/technical-design/references/template.md#局部改动示例)。涉及跨模块、权限或迁移时，按需补充[架构与契约](skills/technical-design/references/architecture.md)。只有交互或技术假设会改变选择时才考虑[原型与技术验证](skills/technical-design/references/validation.md)。交付前按[审查指引](skills/technical-design/references/review.md)检查是否遗漏关键决定和失败场景。
 
