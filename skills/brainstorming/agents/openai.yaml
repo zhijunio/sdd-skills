@@ -1,6 +1,6 @@
 interface:
-  display_name: "头脑风暴"
-  short_description: "先了解现状和意图，再按轮次补缺、发散和收敛"
-  default_prompt: "使用 $brainstorming 先查看相关上下文，复述目标与现状并补齐关键缺口，再按合适的方式发散；每轮简要回顾，准备好后收敛。"
+  display_name: "头脑风暴与需求澄清"
+  short_description: "从用户目标出发，澄清范围和验收标准，按需探索并比较创意方向"
+  default_prompt: "使用 $brainstorming 结合现状帮我澄清需求，优先问影响方向的关键问题，按需探索方案，最后总结已确认的决定和未决项。"
 policy:
   allow_implicit_invocation: true
