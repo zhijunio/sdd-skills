@@ -30,12 +30,18 @@ class CliSmokeTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue(json.loads(result.stdout)["ok"])
 
-    def test_brainstorming_standalone(self):
+    def test_standalone_skills(self):
+        for name in ("brainstorming", "design-doc"):
+            with self.subTest(skill=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                shutil.copytree(ROOT / "skills" / name, root / "skills" / name)
+                self.assertEqual(check_repo.check(root), [])
+
+    def test_brainstorming_technique_lookup(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             skill = root / "skills" / "brainstorming"
             shutil.copytree(ROOT / "skills" / "brainstorming", skill)
-            self.assertEqual(check_repo.check(root), [])
             result = subprocess.run(
                 [sys.executable, str(skill / "scripts" / "brain.py"), "show", "Five Whys"],
                 cwd=root, capture_output=True, text=True, encoding="utf-8",

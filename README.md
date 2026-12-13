@@ -12,11 +12,22 @@
 
 动机不清时，先问一个开放问题。目标明确后，按需澄清关键决定或探索多个方向。默认在对话中总结已确认的内容、建议和未决项，不自动进入设计或开发。
 
+## 独立使用 design-doc
+
+复制完整的 `skills/design-doc/` 目录即可使用。可以直接提供需求，也可以使用前面讨论过的摘要。
+
+> $design-doc 读者可以私下向作者纠正文章错误，反馈内容不公开。请结合博客现有代码，说明数据如何提交、谁可以读取、提交失败后如何恢复，并给出验收场景。
+
+默认生成 `docs/designs/<feature-slug>.md`，已有文档约定时沿用项目路径。评审通过后，可把文档路径交给 Superpowers 的 `writing-plans` 或其他规划工具。
+
+该技能基于 [aileron-tech/design-doc](https://github.com/aileron-tech/design-doc/tree/c9eb963fe877b8d5cadf94fe687346a76fc79a7c) 改编，保留[上游模板](skills/design-doc/references/template.md)，具体适配见[技能说明](skills/design-doc/SKILL.md)。
+
 ## 技能目录
 
 | 技能 | 用途 |
 | --- | --- |
 | [brainstorming](skills/brainstorming/SKILL.md) | 澄清需求、探索创意和筛选方向 |
+| [design-doc](skills/design-doc/SKILL.md) | 根据需求和项目现状编写或修订技术设计文档 |
 | [grilling](skills/grilling/SKILL.md) | 按问题之间的依赖关系分轮访谈，给出建议和理由 |
 | [forge-idea](skills/forge-idea/SKILL.md) | 检验想法中的假设和薄弱环节 |
 | [party-mode](skills/party-mode/SKILL.md) | 主持多角色圆桌讨论 |
