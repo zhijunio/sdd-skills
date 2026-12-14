@@ -1,6 +1,0 @@
-interface:
-  display_name: "设计文档"
-  short_description: "将已澄清需求整理为用户行为与功能架构设计，并衔接开发计划"
-  default_prompt: "使用 $sdd-design 基于已澄清需求和项目现状，设计用户行为、适用的功能架构与运行约束，并交给开发计划；仅在界面方向或关键交互需要验证时制作相应原型。经用户批准后保存并交给 $sdd-plan。"
-policy:
-  allow_implicit_invocation: true
