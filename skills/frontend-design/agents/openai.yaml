@@ -1,6 +1,0 @@
-interface:
-  display_name: "前端界面设计"
-  short_description: "结合产品内容和目标用户，设计并实现具有鲜明视觉风格的前端界面"
-  default_prompt: "使用 $frontend-design 根据产品目标和受众设计并实现界面，明确布局、字体、配色和交互动效。"
-policy:
-  allow_implicit_invocation: true

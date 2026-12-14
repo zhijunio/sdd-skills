@@ -1,6 +1,0 @@
-interface:
-  display_name: "网页设计规范审查"
-  short_description: "依据最新网页界面指南审查可访问性与交互体验，定位问题所在的文件和行号"
-  default_prompt: "使用 $web-design-guidelines 按最新的 Web Interface Guidelines 审查指定的界面代码，列出问题及对应的文件和行号。"
-policy:
-  allow_implicit_invocation: true

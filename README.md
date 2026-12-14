@@ -49,8 +49,6 @@
 | [party-mode](skills/party-mode/SKILL.md) | 主持多角色圆桌讨论 |
 | [deep-recon](skills/deep-recon/SKILL.md) | 调研问题并提供可追溯的证据 |
 | [draft-critique](skills/draft-critique/SKILL.md) | 从多个角度审读草稿和决策 |
-| [frontend-design](skills/frontend-design/SKILL.md) | 设计和实现前端界面 |
-| [web-design-guidelines](skills/web-design-guidelines/SKILL.md) | 依据界面设计指南检查前端代码 |
 | [code-review](skills/code-review/SKILL.md) | 评审代码变更和拉取请求 |
 | [git-commit](skills/git-commit/SKILL.md) | 检查暂存内容并撰写提交消息 |
 | [git-ship](skills/git-ship/SKILL.md) | 管理分支、验证、提交和拉取请求 |
